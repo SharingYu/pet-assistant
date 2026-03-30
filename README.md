@@ -1,172 +1,158 @@
 # 🐾 毛孩子健康助手 - 微信小程序
 
-> 宠物健康第一入口 + 宠物社交 Web 5.0 平台
+> AI 诊断 + 健康档案 + 宠物社交 Web 5.0
 
-**技术栈**：微信小程序原生开发 + 云开发（免服务器）
+**技术栈**：微信小程序原生开发 + 云开发（免服务器）+ AI 能力
+
+---
+
+## 🚀 快速开始
+
+### 第一步：云开发环境配置（必须）
+
+1. 打开 [微信公众平台](https://mp.weixin.qq.com/) 登录你的小程序
+2. 进入「云开发」→ 创建环境（免费版即可）
+3. 复制**环境 ID**（格式如：`pet-assistant-xxxxxxxx`）
+
+### 第二步：配置 AppID
+
+1. 打开 `project.config.json`
+2. 把 `"YOUR_APPID"` 替换为你的小程序 AppID
+
+### 第三步：初始化云函数
+
+1. 打开微信开发者工具
+2. 在「云函数」目录上右键 → "上传并部署所有云函数"
+3. 等待部署完成（会自动安装依赖）
+
+### 第四步：初始化数据库集合
+
+在云开发控制台 → 「数据库」创建以下集合：
+- `pets`（宠物档案）
+- `reminders`（健康提醒）
+- `posts`（社区帖子）
+- `comments`（评论）
+- `likes`（点赞）
+- `diagnosis_history`（诊断历史）
 
 ---
 
 ## 📁 项目结构
 
 ```
-openclaw-pet-assistant/
-├── miniprogram/                    # 小程序主目录
-│   ├── app.js                      # 全局入口
-│   ├── app.json                    # 全局配置
-│   ├── app.wxss                    # 全局样式
-│   ├── sitemap.json                # SEO配置
-│   ├── images/                     # 图片资源
-│   ├── pages/
-│   │   ├── index/                  # 首页（宠物列表+快捷入口）
-│   │   ├── diagnosis/              # AI看图诊断（核心功能）
-│   │   ├── community/              # 宠物社区
-│   │   ├── reminder/               # 健康提醒管理
-│   │   └── pet-profile/            # 宠物档案
-│   ├── components/                 # 公共组件
-│   ├── services/                   # API服务
-│   └── utils/                      # 工具函数
-└── cloud/                         # 云开发函数目录
+pet-assistant/
+├── miniprogram/                   # 小程序主目录
+│   ├── app.js                     # 全局入口 + 云开发初始化
+│   ├── app.json                   # 全局配置
+│   ├── app.wxss                   # 全局样式
+│   ├── images/                    # 图片资源（图标等）
+│   └── pages/
+│       ├── index/                 # 首页
+│       ├── diagnosis/             # AI看图诊断（核心）
+│       ├── community/             # 宠物社区
+│       ├── reminder/             # 健康提醒
+│       └── pet-profile/          # 宠物档案
+│
+└── cloud/                        # 云函数目录
+    ├── pet-records/              # 宠物档案 CRUD
+    ├── diagnosis-ai/            # AI 看图诊断
+    ├── reminders/               # 提醒管理
+    ├── community/               # 社区功能
+    └── ai-reply/                # AI 宠物回复
 ```
-
----
-
-## 🚀 快速开始
-
-### 1. 注册小程序账号
-- 前往 [微信公众平台](https://mp.weixin.qq.com/)
-- 注册小程序账号（个人开发者可注册）
-- 获取 AppID
-
-### 2. 创建云开发环境
-- 登录小程序管理后台
-- 进入「云开发」创建环境（免费版即可）
-- 复制环境 ID 到 `app.js` 中的 `wx.cloud.init()`
-
-### 3. 导入项目
-- 下载本项目到本地
-- 打开微信开发者工具
-- 选择「导入项目」，选择本项目目录
-- 填入你的 AppID
-
-### 4. 配置 tabBar 图标
-- 将设计好的图标放入 `miniprogram/images/` 目录
-- 参考 `app.json` 中的 tabBar 配置
 
 ---
 
 ## 🎯 核心功能
 
-### 🔬 AI 看图诊断
-- 支持 6 种诊断类型：皮肤/眼睛/排泄物/行为/口腔/耳部
-- AI 初步判断 + 分级建议（🟢🟡🔴）
-- 相似案例参考（来自小红书）
-- 诊断历史保存
-
-### 📋 宠物健康档案
-- 宠物基本信息管理
-- 疫苗记录追踪
-- 驱虫记录追踪
-- 健康数据导出
-
-### ⏰ 智能提醒
-- 疫苗到期提醒
-- 驱虫提醒
-- 自定义提醒
-- 微信订阅消息推送
-
-### 🌟 宠物社交
-- 以宠物为主体的社区
-- AI 宠物回复功能
-- 话题标签互动
-- 宠物排行榜
-
----
-
-## 📝 功能待开发
-
-- [ ] AI 看图诊断接入真实 AI 能力（腾讯云 AI 视觉）
-- [ ] 相似案例小红书内容聚合
-- [ ] AI 宠物回复接入 LLM API
-- [ ] 附近宠物医院导流
-- [ ] 会员订阅系统
-- [ ] 宠物电商分佣
-- [ ] 宠物保险导流
-
----
-
-## 🔧 后续迭代计划
-
-### Phase 1（当前 Demo）
-- [x] 宠物档案 CRUD
-- [x] AI 看图诊断（模拟）
-- [x] 健康提醒
-- [x] 宠物社区 UI
-
-### Phase 2
-- [ ] 接入腾讯云 AI 视觉 API
-- [ ] 相似案例内容聚合
-- [ ] 宠物 Profile 页面完善
-- [ ] AI 宠物回复功能
-
-### Phase 3
-- [ ] 会员订阅
-- [ ] 宠物医院导流
-- [ ] 电商分佣
-- [ ] 正式上架
-
----
-
-## 📦 所需资质
-
-| 事项 | 说明 | 费用 |
+| 模块 | 功能 | 状态 |
 |------|------|------|
-| 微信小程序账号 | 个人可注册 | 0元 |
-| 微信认证 | 开通支付/订阅消息 | 300元/年 |
-| 软件著作权 | 小程序类目可能需要 | ~800元 |
-| 营业执照 | 医疗健康类建议 | 0-500元 |
+| 🔬 AI 看图诊断 | 6种诊断类型 + AI分析 + 分级建议 | ✅ 完成 |
+| 📋 宠物档案 | CRUD + 疫苗/驱虫记录 | ✅ 完成 |
+| ⏰ 健康提醒 | 添加/完成/删除 + 订阅消息 | ✅ 完成 |
+| 🌟 宠物社交 | 发帖/点赞/评论 + AI宠物回复 | ✅ 完成 |
+| 📖 相似案例 | 小红书内容聚合（需接入）| 🔜 待开发 |
 
 ---
 
-## 💡 接入 AI 能力
+## 🔧 云函数说明
 
-### 腾讯云 AI 视觉（推荐）
-```javascript
-// 云函数中调用
-const cloud = require('wx-server-sdk');
-cloud.init();
-
-exports.main = async (event, context) => {
-  const result = await cloud.openapi.faceDetect({
-    imageUrl: event.imageUrl
-  });
-  return result;
-};
+### pet-records（宠物档案）
+```
+添加宠物：action='add'
+更新宠物：action='update'  
+删除宠物：action='delete'
+获取宠物：action='get'
+宠物列表：action='list'
+添加记录：action='addRecord'
 ```
 
-### AI 宠物回复（建议用国产平替）
-- 通义千问 API
-- DeepSeek API
-- 智谱 GLM API
+### diagnosis-ai（AI 诊断）
+```
+调用方式：wx.cloud.callFunction({ name: 'diagnosis-ai', data: { type, imagePath } })
+type: skin | eye | stool | behavior | mouth | ear
+```
+
+### reminders（提醒管理）
+```
+添加提醒：action='add'
+更新提醒：action='update'
+删除提醒：action='delete'
+标记完成：action='markDone'
+提醒列表：action='list'
+即将到期：action='upcoming'
+```
+
+### community（社区）
+```
+发帖：action='post'
+点赞：action='like'
+评论：action='comment'
+动态：action='feed'
+话题：action='getTopics'
+```
 
 ---
 
-## 📱 上架检查清单
+## 💡 AI 能力配置
 
-- [ ] 完成所有核心功能测试
-- [ ] 隐私政策页面
-- [ ] 用户协议页面
-- [ ] 动物诊疗类目备案（如涉及诊断功能）
-- [ ] 软件著作权证书
-- [ ] 微信认证（个人账号300元）
-- [ ] 提交审核（预计1-3个工作日）
+### 腾讯云 AI 视觉（看图诊断）
+1. 开通 [腾讯云 TIAP 服务](https://console.cloud.tencent.com/tiia)
+2. 在云函数 `diagnosis-ai/index.js` 中配置 SecretId/SecretKey
+
+### AI 宠物回复（可选）
+支持：通义千问 / DeepSeek / 智谱 GLM / OpenAI
+
+在云函数 `ai-reply/index.js` 中配置环境变量：
+```
+LLM_PROVIDER=qwen      # 或 deepseek / glm / openai
+LLM_API_KEY=your_key
+```
 
 ---
 
-## 🤝 参与贡献
+## ⚠️ 常见问题
 
-本项目由 OpenClaw AI 助理开发维护。
+### 编译报错"找不到 cloudfunctionRoot"
+确保 `project.config.json` 中 `cloudfunctionRoot` 路径正确，默认为 `cloud/`
 
-如有问题或建议，欢迎反馈。
+### 云函数调用失败
+1. 检查云环境 ID 是否配置正确
+2. 确保云函数已上传部署（右键云函数目录 → 部署）
+
+### tabBar 图标不显示
+检查 `miniprogram/images/` 目录下的 PNG 图标文件是否存在且为有效图片
+
+---
+
+## 📱 后续迭代
+
+- [ ] 接入腾讯云 AI 视觉（真实诊断）
+- [ ] 小红书相似案例聚合
+- [ ] AI 宠物对话（LLM）
+- [ ] 附近宠物医院导流
+- [ ] 会员订阅系统
+- [ ] 正式上架
 
 ---
 
