@@ -1,0 +1,97 @@
+<view class="page">
+  <!-- 顶部Tab -->
+  <view class="tabs-header">
+    <view class="tabs">
+      <view 
+        class="tab-item {{activeTab === item.id ? 'active' : ''}}"
+        wx:for="{{tabs}}"
+        wx:key="id"
+        bindtap="switchTab"
+        data-id="{{item.id}}"
+      >
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+    <view class="tab-right">
+      <button class="new-post-btn" bindtap="showNewPost">+ 发帖</button>
+    </view>
+  </view>
+
+  <!-- 帖子列表 -->
+  <scroll-view scroll-y class="posts-list">
+    <view class="post-card" wx:for="{{posts}}" wx:key="id">
+      <!-- 帖子头部 -->
+      <view class="post-header">
+        <view class="author-info" bindtap="goToPetProfile" data-id="{{item.author.petId}}">
+          <view class="author-avatar" style="background: linear-gradient(135deg, #FFE4C4, #FFDAB9);">
+            <text style="color: #FF9500; font-size: 32rpx;">{{item.author.petName.[0]}}</text>
+          </view>
+          <view class="author-detail">
+            <view class="author-row">
+              <text class="author-name">{{item.author.name}}</text>
+              <text class="pet-badge">{{item.author.petType === 'cat' ? '🐱' : '🐶'}} {{item.author.petName}}</text>
+            </view>
+            <text class="post-time">{{item.time}}</text>
+          </view>
+        </view>
+        <view class="more-btn">...</view>
+      </view>
+
+      <!-- 帖子内容 -->
+      <view class="post-content">
+        <text class="post-text">{{item.content}}</text>
+        <view class="topic-tag" wx:if="{{item.topic}}">{{item.topic}}</view>
+      </view>
+
+      <!-- 图片 -->
+      <view class="post-images" wx:if="{{item.images && item.images.length > 0}}">
+        <image 
+          wx:for="{{item.images}}"
+          wx:for-item="img"
+          src="{{img}}"
+          mode="aspectFill"
+          class="post-image"
+        />
+      </view>
+
+      <!-- 宠物AI回复 -->
+      <view class="ai-reply" wx:if="{{item.aiReply}}">
+        <view class="ai-reply-header">
+          <text class="ai-badge">🐱 AI回复</text>
+          <text class="ai-pet-name">{{item.author.petName}}</text>
+        </view>
+        <text class="ai-reply-text">{{item.aiReply}}</text>
+      </view>
+
+      <!-- 互动栏 -->
+      <view class="interaction-bar">
+        <view class="action-btn {{item.isLiked ? 'liked' : ''}}" bindtap="likePost" data-id="{{item.id}}">
+          <text class="action-icon">{{item.isLiked ? '❤️' : '🤍'}}</text>
+          <text class="action-count">{{item.likes}}</text>
+        </view>
+        <view class="action-btn" bindtap="commentPost" data-id="{{item.id}}">
+          <text class="action-icon">💬</text>
+          <text class="action-count">{{item.comments}}</text>
+        </view>
+        <view class="action-btn" bindtap="sharePost" data-id="{{item.id}}">
+          <text class="action-icon">↗️</text>
+          <text class="action-count">分享</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{posts.length === 0}}">
+      <text class="empty-icon">🌟</text>
+      <text class="empty-title">还没有帖子</text>
+      <text class="empty-sub">成为第一个分享的人吧！</text>
+      <button class="btn-primary" bindtap="showNewPost">发布帖子</button>
+    </view>
+  </scroll-view>
+
+  <!-- 底部发布引导 -->
+  <view class="publish-bar" wx:if="{{false}}">
+    <input class="publish-input" placeholder="说点什么..." disabled bindtap="showNewPost" />
+    <button class="publish-btn" bindtap="showNewPost">发布</button>
+  </view>
+</view>

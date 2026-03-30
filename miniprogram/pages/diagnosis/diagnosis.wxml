@@ -1,0 +1,179 @@
+<view class="page">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">🔬 AI 看图诊断</text>
+    <text class="page-sub">上传图片，AI 帮你初步判断宠物健康状况</text>
+  </view>
+
+  <!-- 步骤指示器 -->
+  <view class="steps-bar">
+    <view class="step-item {{selectedType ? 'active' : ''}}">
+      <view class="step-num">1</view>
+      <text class="step-text">选择类型</text>
+    </view>
+    <view class="step-line {{selectedType ? 'active' : ''}}"></view>
+    <view class="step-item {{uploadedImage ? 'active' : ''}}">
+      <view class="step-num">2</view>
+      <text class="step-text">上传图片</text>
+    </view>
+    <view class="step-line {{diagnosisResult ? 'active' : ''}}"></view>
+    <view class="step-item {{diagnosisResult ? 'active' : ''}}">
+      <view class="step-num">3</view>
+      <text class="step-text">查看结果</text>
+    </view>
+  </view>
+
+  <!-- 选择诊断类型 -->
+  <view class="type-section" wx:if="{{!selectedType}}">
+    <text class="section-title">🐾 选择诊断类型</text>
+    <view class="type-grid">
+      <view 
+        class="type-item {{selectedType === item.id ? 'selected' : ''}}"
+        wx:for="{{diagnosisTypes}}"
+        wx:key="id"
+        bindtap="selectType"
+        data-id="{{item.id}}"
+      >
+        <text class="type-icon">{{item.icon}}</text>
+        <text class="type-name">{{item.name}}</text>
+        <text class="type-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已选类型 + 上传图片 -->
+  <view class="upload-section card" wx:if="{{selectedType && !uploadedImage}}">
+    <view class="selected-type">
+      <text class="type-badge">
+        {{diagnosisTypes[diagnosisTypes.findIndex(t => t.id === selectedType)]['icon']}}
+        {{diagnosisTypes[diagnosisTypes.findIndex(t => t.id === selectedType)]['name']}}
+      </text>
+      <text class="change-type" bindtap="setData({selectedType: null})">重选</text>
+    </view>
+    
+    <view class="upload-area" bindtap="chooseImage">
+      <view class="upload-content">
+        <text class="upload-icon">📷</text>
+        <text class="upload-text">点击上传宠物图片</text>
+        <text class="upload-hint">支持 JPG/PNG，建议图片清晰</text>
+      </view>
+    </view>
+
+    <view class="upload-tips">
+      <text class="tip-title">📌 拍照建议：</text>
+      <text class="tip-item">• 皮肤问题：拍摄患处全景+特写</text>
+      <text class="tip-item">• 眼睛问题：正面拍摄双眼</text>
+      <text class="tip-item">• 排泄物：拍摄清晰照片</text>
+      <text class="tip-item">• 行为问题：拍摄异常姿态视频</text>
+    </view>
+  </view>
+
+  <!-- 预览 + 分析中 -->
+  <view class="preview-section card" wx:if="{{uploadedImage && analyzing}}">
+    <image src="{{uploadedImage}}" mode="aspectFit" class="preview-image" />
+    <view class="analyzing-mask">
+      <view class="analyzing-content">
+        <view class="loading-spinner"></view>
+        <text class="analyzing-text">AI 正在分析中...</text>
+        <text class="analyzing-sub">请稍候，预计需要 10-20 秒</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- AI 诊断结果 -->
+  <view class="result-section" wx:if="{{diagnosisResult && !analyzing}}">
+    <!-- 图片预览 -->
+    <view class="result-image card">
+      <image src="{{diagnosisResult.image}}" mode="aspectFit" class="result-photo" />
+      <view class="result-image-tag">
+        <text>📸 {{diagnosisResult.typeName}}</text>
+      </view>
+    </view>
+
+    <!-- 紧急程度 -->
+    <view class="severity-card card" style="border-left: 8rpx solid {{diagnosisResult.severity === 'danger' ? '#FF4D4F' : diagnosisResult.severity === 'warning' ? '#FAAD14' : '#52C41A'}};">
+      <view class="severity-header">
+        <text class="severity-label">紧急程度</text>
+        <view class="severity-badge {{diagnosisResult.severity === 'danger' ? 'danger' : diagnosisResult.severity === 'warning' ? 'warning' : 'normal'}}">
+          {{diagnosisResult.severity === 'danger' ? '🔴 立即就医' : diagnosisResult.severity === 'warning' ? '🟡 建议就医' : '🟢 居家观察'}}
+        </view>
+      </view>
+      <view class="tags-row">
+        <text class="result-tag" wx:for="{{diagnosisResult.tags}}" wx:key="index">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 可能原因 -->
+    <view class="causes-card card">
+      <text class="card-title">🔍 可能原因</text>
+      <view class="causes-list">
+        <view class="cause-item" wx:for="{{diagnosisResult.possibleCauses}}" wx:key="index">
+          <text class="cause-num">{{index + 1}}</text>
+          <text class="cause-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- AI 建议 -->
+    <view class="advice-card card">
+      <text class="card-title">💡 AI 建议</text>
+      <text class="advice-text">{{diagnosisResult.aiAdvice}}</text>
+    </view>
+
+    <!-- 处置建议 -->
+    <view class="suggest-card card">
+      <text class="card-title">🏥 处置建议</text>
+      <text class="suggest-text">{{diagnosisResult.suggestion}}</text>
+    </view>
+
+    <!-- 免责声明 -->
+    <view class="disclaimer">
+      <text>⚠️ 本结果由 AI 辅助分析，仅供参考，不能替代专业兽医诊断。</text>
+      <text>如有疑虑，请立即前往正规宠物医院就诊。</text>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="btn-primary" bindtap="saveResult">💾 保存结果</button>
+      <button class="btn-secondary" bindtap="reUpload">🔄 重新诊断</button>
+    </view>
+
+    <!-- 相似案例 -->
+    <view class="similar-section">
+      <view class="similar-header">
+        <text class="card-title">📖 相似案例参考</text>
+        <text class="similar-count">来自社区 · {{diagnosisResult.similarCount}} 条相似讨论</text>
+      </view>
+      
+      <view class="case-list">
+        <view class="case-item card" wx:for="{{similarCases}}" wx:key="id" bindtap="viewCase" data-id="{{item.id}}">
+          <view class="case-header">
+            <view class="case-author">
+              <view class="author-avatar">{{item.author.[0]}}</view>
+              <view class="author-info">
+                <text class="author-name">{{item.author}}</text>
+                <text class="pet-tag">{{item.petType}} · {{item.petName}}</text>
+              </view>
+            </view>
+            <view class="case-source">
+              <text class="source-tag {{item.from === '小红书' ? 'xhs' : ''}}">{{item.from}}</text>
+              <view class="case-tag">{{item.tag}}</view>
+            </view>
+          </view>
+          <text class="case-content">{{item.content}}</text>
+          <view class="case-footer">
+            <view class="case-stats">
+              <text class="stat-item">👍 {{item.likes}}</text>
+              <text class="stat-item">💬 {{item.comments}}</text>
+            </view>
+            <text class="view-link">查看原帖 →</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="more-cases">
+        <text>查看更多相似案例</text>
+      </view>
+    </view>
+  </view>
+</view>

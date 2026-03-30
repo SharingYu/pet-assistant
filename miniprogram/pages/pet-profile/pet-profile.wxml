@@ -1,0 +1,212 @@
+<view class="page">
+  <!-- 宠物头像 + 名字 -->
+  <view class="profile-header">
+    <view class="avatar-section" bindtap="{{isEdit ? 'chooseAvatar' : 'previewAvatar'}}">
+      <view class="avatar-wrapper">
+        <image 
+          wx:if="{{pet && pet.avatar}}" 
+          src="{{pet.avatar}}" 
+          mode="aspectFill" 
+          class="pet-avatar"
+        />
+        <view wx:else class="avatar-placeholder">
+          <text class="avatar-letter">{{pet?.name ? pet.name.[0] : '?'}}</text>
+        </view>
+        <view class="avatar-edit-mask" wx:if="{{isEdit}}">
+          <text class="edit-icon">📷</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="profile-info">
+      <view class="name-row" wx:if="{{!isEdit}}">
+        <text class="pet-name">{{pet?.name || '未命名'}}</text>
+        <text class="edit-btn" bindtap="toggleEdit">✏️ 编辑</text>
+      </view>
+      <view class="name-edit-row" wx:if="{{isEdit}}">
+        <input class="name-input" value="{{formData.name}}" placeholder="宠物名字" bindinput="inputField" data-field="name" />
+      </view>
+      
+      <view class="pet-tags" wx:if="{{!isEdit && pet}}">
+        <text class="pet-type-tag">{{petTypes[petTypes.findIndex(t => t.id === (pet?.type || 'cat'))]['name']}}</text>
+        <text class="pet-breed-tag" wx:if="{{pet?.breed}}">{{pet.breed}}</text>
+        <text class="pet-age-tag">{{calculateAge(pet?.birthday)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 编辑表单 -->
+  <view class="edit-form card" wx:if="{{isEdit}}">
+    <!-- 宠物类型 -->
+    <view class="form-section">
+      <text class="form-label">宠物类型</text>
+      <view class="type-row">
+        <view 
+          class="type-btn {{formData.type === item.id ? 'selected' : ''}}"
+          wx:for="{{petTypes}}"
+          wx:key="id"
+          bindtap="selectType"
+          data-type="{{item.id}}"
+        >
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="form-row">
+      <view class="form-item">
+        <text class="form-label">品种</text>
+        <input class="form-input" value="{{formData.breed}}" placeholder="如：中华田园猫" bindinput="inputField" data-field="breed" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">性别</text>
+        <view class="gender-row">
+          <view 
+            class="gender-btn {{formData.gender === 'female' ? 'selected' : ''}}"
+            bindtap="selectGender"
+            data-gender="female"
+          >
+            <text>♀ 母</text>
+          </view>
+          <view 
+            class="gender-btn {{formData.gender === 'male' ? 'selected' : ''}}"
+            bindtap="selectGender"
+            data-gender="male"
+          >
+            <text>♂ 公</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-row">
+      <view class="form-item">
+        <text class="form-label">生日</text>
+        <picker mode="date" bindchange="onBirthdayChange" value="{{formData.birthday}}">
+          <view class="form-input">
+            <text wx:if="{{!formData.birthday}}" class="placeholder">选择日期</text>
+            <text wx:else>{{formData.birthday}}</text>
+          </view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">体重(kg)</text>
+        <input class="form-input" type="digit" value="{{formData.weight}}" placeholder="如：4.5" bindinput="inputField" data-field="weight" />
+      </view>
+    </view>
+
+    <view class="form-section">
+      <text class="form-label">毛色</text>
+      <input class="form-input" value="{{formData.color}}" placeholder="如：橘色" bindinput="inputField" data-field="color" />
+    </view>
+
+    <view class="form-section">
+      <view class="sterilization-row" bindtap="toggleSterilization">
+        <view>
+          <text class="form-label">已绝育</text>
+          <text class="form-hint">是否已完成绝育手术</text>
+        </view>
+        <view class="switch {{formData.sterilization ? 'on' : ''}}">
+          <view class="switch-knob"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-actions">
+      <button class="btn-secondary" bindtap="toggleEdit" wx:if="{{!isAddingNew}}">取消</button>
+      <button class="btn-primary" bindtap="savePet">保存</button>
+    </view>
+  </view>
+
+  <!-- 健康档案（非编辑模式） -->
+  <view class="health-records" wx:if="{{!isEdit && pet}}">
+    <!-- 疫苗记录 -->
+    <view class="record-section card">
+      <view class="section-header">
+        <view class="section-title-row">
+          <text class="section-icon">💉</text>
+          <text class="section-title">疫苗记录</text>
+        </view>
+        <text class="add-record-btn" bindtap="addHealthRecord">+ 添加</text>
+      </view>
+      
+      <view class="record-list" wx:if="{{pet.vaccineRecords && pet.vaccineRecords.length > 0}}">
+        <view class="record-item" wx:for="{{pet.vaccineRecords}}" wx:key="index">
+          <view class="record-left">
+            <text class="record-type">{{item.type}}</text>
+            <text class="record-date">{{item.date}}</text>
+          </view>
+          <view class="record-status">
+            <view class="tag {{item.done ? 'tag-green' : 'tag-yellow'}}">
+              {{item.done ? '已完成' : '待接种'}}
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="empty-record" wx:else>
+        <text>暂无疫苗记录</text>
+      </view>
+    </view>
+
+    <!-- 驱虫记录 -->
+    <view class="record-section card">
+      <view class="section-header">
+        <view class="section-title-row">
+          <text class="section-icon">💊</text>
+          <text class="section-title">驱虫记录</text>
+        </view>
+        <text class="add-record-btn" bindtap="addHealthRecord">+ 添加</text>
+      </view>
+      
+      <view class="record-list" wx:if="{{pet.dewormingRecords && pet.dewormingRecords.length > 0}}">
+        <view class="record-item" wx:for="{{pet.dewormingRecords}}" wx:key="index">
+          <view class="record-left">
+            <text class="record-type">{{item.type}}</text>
+            <text class="record-medicine">{{item.medicine}}</text>
+            <text class="record-date">{{item.date}}</text>
+          </view>
+          <view class="record-status">
+            <view class="tag {{item.done ? 'tag-green' : 'tag-yellow'}}">
+              {{item.done ? '已完成' : '待处理'}}
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="empty-record" wx:else>
+        <text>暂无驱虫记录</text>
+      </view>
+    </view>
+
+    <!-- 基础信息 -->
+    <view class="info-section card">
+      <text class="section-title" style="margin-bottom: 20rpx;">📋 基本信息</text>
+      <view class="info-grid">
+        <view class="info-item">
+          <text class="info-label">品种</text>
+          <text class="info-value">{{pet.breed || '-'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">性别</text>
+          <text class="info-value">{{pet.gender === 'female' ? '♀ 母' : pet.gender === 'male' ? '♂ 公' : '-'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">生日</text>
+          <text class="info-value">{{pet.birthday || '-'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">体重</text>
+          <text class="info-value">{{pet.weight ? pet.weight + 'kg' : '-'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">毛色</text>
+          <text class="info-value">{{pet.color || '-'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">绝育</text>
+          <text class="info-value">{{pet.sterilization ? '是' : '否'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

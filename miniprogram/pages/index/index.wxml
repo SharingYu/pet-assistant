@@ -1,0 +1,106 @@
+<view class="page">
+  <!-- 顶部欢迎区 -->
+  <view class="welcome-section">
+    <view class="welcome-text">
+      <text class="welcome-title">你好，铲屎官 👋</text>
+      <text class="welcome-sub">今天毛孩子状态如何？</text>
+    </view>
+    <view class="date-display">
+      <text class="date-text">{{currentDate}}</text>
+    </view>
+  </view>
+
+  <!-- 宠物列表 -->
+  <view class="pets-section">
+    <view class="section-header">
+      <text class="section-title">我的毛孩子</text>
+      <text class="add-pet-btn" bindtap="addPet">+ 添加宠物</text>
+    </view>
+
+    <scroll-view scroll-x class="pets-scroll" wx:if="{{pets.length > 0}}">
+      <view class="pets-container">
+        <view 
+          class="pet-card {{pet.avatar ? '' : 'no-avatar'}}" 
+          wx:for="{{pets}}" 
+          wx:key="id"
+          bindtap="selectPet"
+          data-id="{{item.id}}"
+        >
+          <view class="pet-avatar">
+            <image 
+              wx:if="{{item.avatar}}" 
+              src="{{item.avatar}}" 
+              mode="aspectFill" 
+              class="avatar-img"
+            />
+            <text wx:else class="avatar-placeholder">{{item.name.[0]}}</text>
+          </view>
+          <view class="pet-info">
+            <text class="pet-name">{{item.name}}</text>
+            <text class="pet-breed">{{item.breed}}</text>
+          </view>
+          <view class="health-badge" wx:if="{{item.weight}}">
+            <text class="health-text">{{item.weight}}kg</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="empty-pets" wx:if="{{pets.length === 0}}">
+      <text class="empty-icon">🐾</text>
+      <text class="empty-text">还没有添加宠物</text>
+      <button class="btn-primary" bindtap="addPet">立即添加</button>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions">
+    <text class="section-title" style="margin-left: 24rpx;">快捷服务</text>
+    <view class="actions-grid">
+      <view 
+        class="action-item"
+        wx:for="{{quickActions}}"
+        wx:key="id"
+        bindtap="onQuickAction"
+        data-path="{{item.path}}"
+        style="background: {{item.color}}10; border: 1px solid {{item.color}}30;"
+      >
+        <text class="action-icon">{{item.icon}}</text>
+        <text class="action-name" style="color: {{item.color}};">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 待办提醒 -->
+  <view class="reminders-section card" wx:if="{{upcomingReminders.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">近期提醒 ⏰</text>
+      <text class="more-btn" bindtap="onQuickAction" data-path="/pages/reminder/reminder">查看全部</text>
+    </view>
+    <view class="reminder-list">
+      <view class="reminder-item" wx:for="{{upcomingReminders}}" wx:key="id">
+        <view class="reminder-left">
+          <view class="reminder-icon" style="background: {{item.color || '#FF9500'}}20;">
+            <text>{{item.icon || '💊'}}</text>
+          </view>
+          <view class="reminder-info">
+            <text class="reminder-title">{{item.title}}</text>
+            <text class="reminder-pet">{{item.petName}} · {{item.date}}</text>
+          </view>
+        </view>
+        <view class="tag {{item.tagClass || 'tag-orange'}}">
+          {{item.tagText || '待处理'}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 健康提示 -->
+  <view class="tips-section card">
+    <view class="tip-header">
+      <text class="tip-icon">💡</text>
+      <text class="tip-title">养宠小贴士</text>
+    </view>
+    <text class="tip-content">春季是宠物皮肤病高发期，注意保持宠物毛发清洁，定期驱虫。如发现宠物频繁抓挠或皮肤异常，请及时使用「AI看图诊断」功能。</text>
+  </view>
+</view>

@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/pet-profile/pet-profile",
+    "pages/diagnosis/diagnosis",
+    "pages/community/community",
+    "pages/reminder/reminder"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FF9500",
+    "navigationBarTitleText": "毛孩子健康助手",
+    "navigationBarTextStyle": "white",
+    "tabBar": {
+      "color": "#999999",
+      "selectedColor": "#FF9500",
+      "backgroundColor": "#FFFFFF",
+      "borderStyle": "white",
+      "list": [
+        {
+          "pagePath": "pages/index/index",
+          "text": "首页",
+          "iconPath": "images/tab-home.png",
+          "selectedIconPath": "images/tab-home-active.png"
+        },
+        {
+          "pagePath": "pages/diagnosis/diagnosis",
+          "text": "AI诊断",
+          "iconPath": "images/tab-ai.png",
+          "selectedIconPath": "images/tab-ai-active.png"
+        },
+        {
+          "pagePath": "pages/community/community",
+          "text": "社区",
+          "iconPath": "images/tab-community.png",
+          "selectedIconPath": "images/tab-community-active.png"
+        },
+        {
+          "pagePath": "pages/reminder/reminder",
+          "text": "提醒",
+          "iconPath": "images/tab-reminder.png",
+          "selectedIconPath": "images/tab-reminder-active.png"
+        }
+      ]
+    }
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}
