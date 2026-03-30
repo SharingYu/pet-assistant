@@ -11,19 +11,20 @@ Page({
     mockPosts: [
       {
         id: 1,
-        author: { name: '橘子de铲屎官', avatar: null, petName: '橘子', petType: 'cat' },
+        author: { name: '橘子de铲屎官', avatar: null, petName: '橘子', petType: 'cat', petName0: '橘' },
         content: '今天带橘子去打了疫苗，回来就趴着不动了，心疼😢',
-        images: ['/images/post1.jpg'],
+        images: [],
         likes: 234,
         comments: 45,
         isLiked: false,
         topic: '#养宠日常#',
         time: '2小时前',
-        from: '社区'
+        from: '社区',
+        aiReply: '喵~疫苗后精神差是正常反应，铲屎官可以给主子准备安静的窝，多喂水，别打扰它休息喵~ ❤️'
       },
       {
         id: 2,
-        author: { name: '奶茶妈', avatar: null, petName: '奶茶', petType: 'cat' },
+        author: { name: '奶茶妈', avatar: null, petName: '奶茶', petType: 'cat', petName0: '奶' },
         content: '奶茶最近学会了开门...我应该高兴还是害怕？#猫咪迷惑行为#',
         images: [],
         likes: 567,
@@ -31,11 +32,12 @@ Page({
         isLiked: true,
         topic: '#猫咪迷惑行为#',
         time: '4小时前',
-        from: '社区'
+        from: '社区',
+        aiReply: '汪！喵喵喵~本汪也好奇门外有什么！铲屎官快装个儿童锁吧汪~ 🐾'
       },
       {
         id: 3,
-        author: { name: '大黄爸', avatar: null, petName: '大黄', petType: 'dog' },
+        author: { name: '大黄爸', avatar: null, petName: '大黄', petType: 'dog', petName0: '大' },
         content: '大黄皮肤病终于好了！分享一下治疗经验...',
         images: [],
         likes: 189,
@@ -43,7 +45,8 @@ Page({
         isLiked: false,
         topic: '#宠物健康#',
         time: '6小时前',
-        from: '社区'
+        from: '社区',
+        aiReply: '汪汪！感谢分享！本狗子记住了这个经验汪~ 🐶'
       }
     ],
     pets: [],

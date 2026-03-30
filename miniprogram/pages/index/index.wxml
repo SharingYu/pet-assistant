@@ -33,7 +33,7 @@
               mode="aspectFill" 
               class="avatar-img"
             />
-            <text wx:else class="avatar-placeholder">{{item.name.[0]}}</text>
+            <text wx:else class="avatar-placeholder">🐾</text>
           </view>
           <view class="pet-info">
             <text class="pet-name">{{item.name}}</text>

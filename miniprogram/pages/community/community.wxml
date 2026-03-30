@@ -24,7 +24,7 @@
       <view class="post-header">
         <view class="author-info" bindtap="goToPetProfile" data-id="{{item.author.petId}}">
           <view class="author-avatar" style="background: linear-gradient(135deg, #FFE4C4, #FFDAB9);">
-            <text style="color: #FF9500; font-size: 32rpx;">{{item.author.petName.[0]}}</text>
+            <text style="color: #FF9500; font-size: 32rpx;">{{item.author.petName0}}</text>
           </view>
           <view class="author-detail">
             <view class="author-row">

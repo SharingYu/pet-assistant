@@ -10,7 +10,7 @@
           class="pet-avatar"
         />
         <view wx:else class="avatar-placeholder">
-          <text class="avatar-letter">{{pet?.name ? pet.name.[0] : '?'}}</text>
+          <text class="avatar-letter">{{pet ? (pet.name ? pet.name.substr(0, 1) : '?') : '?'}}</text>
         </view>
         <view class="avatar-edit-mask" wx:if="{{isEdit}}">
           <text class="edit-icon">📷</text>
@@ -19,8 +19,8 @@
     </view>
 
     <view class="profile-info">
-      <view class="name-row" wx:if="{{!isEdit}}">
-        <text class="pet-name">{{pet?.name || '未命名'}}</text>
+      <view class="name-row" wx:if="{{!isEdit && pet}}">
+        <text class="pet-name">{{pet.name || '未命名'}}</text>
         <text class="edit-btn" bindtap="toggleEdit">✏️ 编辑</text>
       </view>
       <view class="name-edit-row" wx:if="{{isEdit}}">
@@ -28,9 +28,9 @@
       </view>
       
       <view class="pet-tags" wx:if="{{!isEdit && pet}}">
-        <text class="pet-type-tag">{{petTypes[petTypes.findIndex(t => t.id === (pet?.type || 'cat'))]['name']}}</text>
-        <text class="pet-breed-tag" wx:if="{{pet?.breed}}">{{pet.breed}}</text>
-        <text class="pet-age-tag">{{calculateAge(pet?.birthday)}}</text>
+        <text class="pet-type-tag">{{petTypeName}}</text>
+        <text class="pet-breed-tag" wx:if="{{pet.breed}}">{{pet.breed}}</text>
+        <text class="pet-age-tag">{{petAge}}</text>
       </view>
     </view>
   </view>

@@ -13,6 +13,8 @@ Page({
       { id: 'ear', name: '耳部问题', icon: '👂', desc: '耳道红肿/分泌物' },
     ],
     selectedType: null,
+    selectedTypeName: '',
+    selectedTypeIcon: '',
     uploadedImage: null,
     analyzing: false,
     diagnosisResult: null,
@@ -27,8 +29,11 @@ Page({
   // 选择诊断类型
   selectType(e) {
     const typeId = e.currentTarget.dataset.id;
+    const typeInfo = this.data.diagnosisTypes.find(t => t.id === typeId);
     this.setData({ 
       selectedType: typeId,
+      selectedTypeName: typeInfo ? typeInfo.name : '',
+      selectedTypeIcon: typeInfo ? typeInfo.icon : '',
       uploadedImage: null,
       diagnosisResult: null,
       noResult: false

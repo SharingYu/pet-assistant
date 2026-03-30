@@ -5,6 +5,8 @@ Page({
     pet: null,
     isEdit: false,
     isAddingNew: false,
+    petTypeName: '',
+    petAge: '',
     petTypes: [
       { id: 'cat', name: '🐱 猫咪' },
       { id: 'dog', name: '🐶 狗狗' },
@@ -41,8 +43,16 @@ Page({
     const pets = wx.getStorageSync('pets') || [];
     const pet = pets.find(p => p.id === id);
     if (pet) {
+      // Compute pet type name
+      const petType = this.data.petTypes.find(t => t.id === pet.type);
+      const petTypeName = petType ? petType.name : '🐾 其他';
+      // Compute pet age
+      const petAge = this.calculateAge(pet.birthday);
+      
       this.setData({ 
         pet,
+        petTypeName,
+        petAge,
         formData: {
           name: pet.name || '',
           type: pet.type || 'cat',

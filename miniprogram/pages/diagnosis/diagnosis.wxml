@@ -45,8 +45,7 @@
   <view class="upload-section card" wx:if="{{selectedType && !uploadedImage}}">
     <view class="selected-type">
       <text class="type-badge">
-        {{diagnosisTypes[diagnosisTypes.findIndex(t => t.id === selectedType)]['icon']}}
-        {{diagnosisTypes[diagnosisTypes.findIndex(t => t.id === selectedType)]['name']}}
+        {{selectedTypeIcon}} {{selectedTypeName}}
       </text>
       <text class="change-type" bindtap="setData({selectedType: null})">重选</text>
     </view>
@@ -149,7 +148,7 @@
         <view class="case-item card" wx:for="{{similarCases}}" wx:key="id" bindtap="viewCase" data-id="{{item.id}}">
           <view class="case-header">
             <view class="case-author">
-              <view class="author-avatar">{{item.author.[0]}}</view>
+              <view class="author-avatar">👤</view>
               <view class="author-info">
                 <text class="author-name">{{item.author}}</text>
                 <text class="pet-tag">{{item.petType}} · {{item.petName}}</text>
